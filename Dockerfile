@@ -1,25 +1,26 @@
-# Use an official Python runtime as the base image
-FROM python:3.9-slim
+FROM python:3.9-slim 
+#installing slim image of python
 
-# Set the working directory in the container
 WORKDIR /app
+#making sure we have work directory so that all data related to project is in that file
 
-# install required packages for system
-RUN apt-get update \
-    && apt-get upgrade -y \
-    && apt-get install -y gcc default-libmysqlclient-dev pkg-config \
-    && rm -rf /var/lib/apt/lists/*
+RUN apt-get update -y \
+   && apt-get upgrade -y \
+   && apt-get install -y gcc default-libmysqlclient-dev pkg-config \
+   && rm -rf /var/lib/apt/lists/*
 
-# Copy the requirements file into the container
+#making sure that system gets update from internet and giving yes flag -y and all my packages get upgrade and then installed all libraries for sql that are required and removed temporary files.
+
 COPY requirements.txt .
+# in copy file their is source and destination
+#copying requirements file so that all packages we need it will copy and installing all requirements.
 
-# Install app dependencies
 RUN pip install mysqlclient
-RUN pip install --no-cache-dir -r requirements.txt
+#installing mysql client bcz python need it.
 
-# Copy the rest of the application code
+RUN pip install -r requirements.txt
+
 COPY . .
+#copying all this code to my container first dot is source and second is target or container.
 
-# Specify the command to run your application
-CMD ["python", "app.py"]
-
+CMD ["python","app.py"]
