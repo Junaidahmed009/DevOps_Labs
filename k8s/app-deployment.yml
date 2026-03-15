@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: two-tier-app-deployment
+  labels: #this label is important bcz with this label we can find our pods.
+    app: two-tier-app
+
+spec:
+  replicas: 4 #we want 4 pods to run
+  selector:
+    matchLabels:
+      app: two-tier-app
+
+  template:
+    metadata: #this is the template of pods that we make.
+      labels: #this label is important bcz with this label we can find our pods.
+        app: two-tier-app
+    spec:
+      containers:
+        - name: two-tier-app-ctr
+          image: 'rajajunaiddev/flask:latest'
+          env:
+            - name: MYSQL_HOST
+              value: "10.96.232.44" # this is the ip of mysql container service which we created and the famous error comes we cannot find mysql server now they can talk through service.
+            - name: MYSQL_USER
+              value: root
+            - name: MYSQL_PASSWORD
+              value: admin
+            - name: MYSQL_DB
+              value: mydb
+          ports:
+            - containerPort: 5000
+          imagePullPolicy: Always

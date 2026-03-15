@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: two-tier-app-pod #first 4 lines which are what kind of file,then data about pod and api version.
+
+spec:
+  containers:
+    - name: two-tier-app-ctr #naming the container which will run inside pod.
+      image: rajajunaiddev/flask:latest #using image from docker hub.
+      env:   # check code like in pyhton app we usually have env in app.py
+        - name: MYSQL_HOST
+          value: "mysql"
+        - name: MYSQL_USER
+          value: "root"
+        - name: MYSQL_PASSWORD
+          value: "admin"
+        - name: MYSQL_DB
+          value: "mydb"
+      ports:
+       - containerPort: 5000 #check in code on which port app will run.
+      imagePullPolicy: Always #image will be pulled from hub or create locally.
+
+
+
